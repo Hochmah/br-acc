@@ -1,6 +1,6 @@
 # Pipeline Status
 
-Generated from `docs/source_registry_br_v1.csv` (as-of UTC: 2026-03-01T23:08:43Z).
+Generated from `docs/source_registry_br_v1.csv` (as-of UTC: 2026-03-11T04:54:44Z).
 
 Status buckets:
 - `implemented_loaded`: implemented and loaded in registry.
@@ -31,7 +31,7 @@ Status buckets:
 | carf_tax_appeals | carf_tax_appeals | not_built | not_loaded | file_batch | data/carf_tax_appeals/* | Tax litigation |
 | ceaf | ceaf | implemented_loaded | loaded | file_batch | data/ceaf/* | - |
 | cepim | cepim | implemented_loaded | loaded | file_batch | data/cepim/* | - |
-| cnciai_improbidade | cnciai_improbidade | not_built | not_loaded | api_json | API payload from https://www.cnj.jus.br/sistemas/datajud/ | Misconduct convictions |
+| cnciai_improbidade | cnciai_improbidade | not_built | not_loaded | api_json | API payload from https://www.cnj.jus.br/sistemas/cnciai/ | Misconduct convictions |
 | cnpj | cnpj | implemented_loaded | loaded | file_batch | data/cnpj/* | - |
 | comprasnet | comprasnet | implemented_partial | partial | file_batch | data/comprasnet/* | Needs freshness backfill |
 | cpgf | cpgf | implemented_loaded | loaded | file_batch | data/cpgf/* | - |
@@ -57,7 +57,7 @@ Status buckets:
 | opensanctions | opensanctions | implemented_loaded | loaded | file_batch | data/opensanctions/* | - |
 | pep_cgu | pep_cgu | implemented_loaded | loaded | file_batch | data/pep_cgu/* | - |
 | pgfn | pgfn | implemented_loaded | loaded | file_batch | data/pgfn/* | - |
-| pncp | pncp | implemented_partial | partial | api_json | API payload from https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao | Freshness SLA pending |
+| pncp | pncp | implemented_partial | partial | api_json | API payload from https://pncp.gov.br/api/consulta/v1/ | Freshness SLA pending |
 | querido_diario | querido_diario | implemented_partial | partial | api_json | API payload from https://queridodiario.ok.org.br/api | Text availability gap |
 | rais | rais | implemented_loaded | loaded | bigquery_table | BigQuery query/export result | - |
 | receita_dirbi | receita_dirbi | not_built | not_loaded | file_batch | data/receita_dirbi/* | Tax benefit declarations |
