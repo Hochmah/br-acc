@@ -284,8 +284,8 @@ export function addEntityToInvestigation(
   entityId: string,
 ): Promise<void> {
   return apiFetch<void>(
-    `/api/v1/investigations/${encodeURIComponent(investigationId)}/entities/${encodeURIComponent(entityId)}`,
-    { method: "POST" },
+    `/api/v1/investigations/${encodeURIComponent(investigationId)}/entities`,
+    { method: "POST", body: JSON.stringify({ entity_id: entityId }) },
   );
 }
 
@@ -328,8 +328,8 @@ export function removeEntityFromInvestigation(
   entityId: string,
 ): Promise<void> {
   return apiFetch<void>(
-    `/api/v1/investigations/${encodeURIComponent(investigationId)}/entities/${encodeURIComponent(entityId)}`,
-    { method: "DELETE" },
+    `/api/v1/investigations/${encodeURIComponent(investigationId)}/entities/remove`,
+    { method: "POST", body: JSON.stringify({ entity_id: entityId }) },
   );
 }
 

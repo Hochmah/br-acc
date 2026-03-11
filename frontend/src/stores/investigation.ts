@@ -36,7 +36,7 @@ export const useInvestigationStore = create<InvestigationState>((set, get) => ({
   loading: false,
   error: null,
 
-  setActiveInvestigation: (id) => set({ activeInvestigationId: id }),
+  setActiveInvestigation: (id) => set({ activeInvestigationId: id, annotations: [], tags: [] }),
 
   fetchInvestigations: async () => {
     set({ loading: true, error: null });

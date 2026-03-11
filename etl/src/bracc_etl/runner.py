@@ -183,27 +183,6 @@ def _resolve_rf_release_inline(year_month: str | None = None) -> str:
 
     import httpx
 
-    # --- Nextcloud (primary) ---
-    nextcloud_dl = "https://arquivos.receitafederal.gov.br/s/{token}/download?path=%2F&files="
-    tokens: list[str] = []
-    env_token = os.environ.get("CNPJ_SHARE_TOKEN")
-    if env_token:
-        tokens.append(env_token)
-    tokens.extend(["gn672Ad4CF8N6TK", "YggdBLfdninEJX9"])
-
-    for token in tokens:
-        share_url = f"https://arquivos.receitafederal.gov.br/s/{token}"
-        try:
-            resp = httpx.head(share_url, follow_redirects=True, timeout=30)
-            if resp.status_code < 400:
-                return nextcloud_dl.format(token=token)
-        except httpx.HTTPError:
-            pass
-
-    # --- Legacy dadosabertos (fallback) ---
-    new_base = "https://dadosabertos.rfb.gov.br/CNPJ/dados_abertos_cnpj/{ym}/"
-    legacy_url = "https://dadosabertos.rfb.gov.br/CNPJ/"
-
     now = datetime.now(UTC)
     if year_month is not None:
         candidates = [year_month]
@@ -212,6 +191,40 @@ def _resolve_rf_release_inline(year_month: str | None = None) -> str:
         prev_m = now.month - 1 if now.month > 1 else 12
         prev_y = now.year if now.month > 1 else now.year - 1
         candidates = [current, f"{prev_y:04d}-{prev_m:02d}"]
+
+    # --- Nextcloud (primary) ---
+    # Use path= with the full file path so Nextcloud serves the raw file
+    # instead of wrapping it in an extra zip (which happens with files= param).
+    nc_base = "https://arquivos.receitafederal.gov.br/index.php/s"
+    nc_dl = nc_base + "/{token}/download?path=%2FDados%2FCadastros%2FCNPJ%2F{ym}%2F"
+    tokens: list[str] = []
+    env_token = os.environ.get("CNPJ_SHARE_TOKEN")
+    if env_token:
+        tokens.append(env_token)
+    tokens.extend(["gn672Ad4CF8N6TK", "YggdBLfdninEJX9"])
+
+    for token in tokens:
+        share_url = f"{nc_base}/{token}"
+        try:
+            resp = httpx.head(share_url, follow_redirects=True, timeout=30)
+            if resp.status_code >= 400:
+                continue
+        except httpx.HTTPError:
+            continue
+        for ym in candidates:
+            test_url = nc_dl.format(token=token, ym=ym) + "Empresas0.zip"
+            try:
+                # Don't follow redirects: a 303 already confirms the file exists
+                # and following it triggers a slow download that times out.
+                test = httpx.head(test_url, follow_redirects=False, timeout=30)
+                if test.status_code < 400:
+                    return nc_dl.format(token=token, ym=ym)
+            except httpx.HTTPError:
+                pass
+
+    # --- Legacy dadosabertos (fallback) ---
+    new_base = "https://dadosabertos.rfb.gov.br/CNPJ/dados_abertos_cnpj/{ym}/"
+    legacy_url = "https://dadosabertos.rfb.gov.br/CNPJ/"
 
     for ym in candidates:
         url = new_base.format(ym=ym)

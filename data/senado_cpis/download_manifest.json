@@ -1,0 +1,27 @@
+{
+  "generated_at_utc": "2026-03-11T03:03:32Z",
+  "run_id": "senado_cpis_20260311030326",
+  "source_id": "senado_cpis",
+  "window_start": "1962-09-27",
+  "window_end": "2026-03-10",
+  "rows": 542,
+  "error": null,
+  "checksum": "c29c989a5e74aa625ef8c32e7f2aff0c6f602338ce59048f04fe9be04a58d3e2",
+  "retrieved_at_utc": "2026-03-11T03:03:32Z",
+  "history_source": "official_archive",
+  "strict_history_completeness": true,
+  "strict_temporal_order": true,
+  "status": "ok",
+  "counts": {
+    "official_active_inquiries": 3,
+    "archive_historical_inquiries": 103,
+    "merged_inquiries": 106,
+    "requirements": 349,
+    "sessions": 87,
+    "members": 0,
+    "missing_fields_count": 0,
+    "temporal_invalid_count": 0,
+    "temporal_unknown_count": 13
+  },
+  "blocked_external": null
+}

@@ -16,7 +16,7 @@ WHERE length(p) <= $depth
     )
   )
   AND (
-    n:Company OR n:Contract OR n:Sanction OR n:Finance OR n:Amendment OR n:Convenio
+    n:Company OR n:Contract OR n:Sanction OR n:InternationalSanction OR n:Finance OR n:Amendment OR n:Convenio
     OR n:Bid OR n:MunicipalContract OR n:MunicipalBid OR n IS NULL
   )
 WITH center, collect(p) AS paths

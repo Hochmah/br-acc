@@ -590,9 +590,10 @@ async def test_remove_entity(
 
     _setup_session_with_user_and_data(app.state.neo4j_driver, delete_record)
 
-    response = await client.delete(
-        "/api/v1/investigations/inv-uuid/entities/entity-1",
+    response = await client.post(
+        "/api/v1/investigations/inv-uuid/entities/remove",
         headers=auth_headers,
+        content='{"entity_id": "entity-1"}',
     )
     assert response.status_code == 204
 
@@ -607,17 +608,19 @@ async def test_remove_entity_not_found(
 
     _setup_session_with_user_and_data(app.state.neo4j_driver, delete_record)
 
-    response = await client.delete(
-        "/api/v1/investigations/inv-uuid/entities/nonexistent",
+    response = await client.post(
+        "/api/v1/investigations/inv-uuid/entities/remove",
         headers=auth_headers,
+        content='{"entity_id": "nonexistent"}',
     )
     assert response.status_code == 404
 
 
 @pytest.mark.anyio
 async def test_remove_entity_no_auth(client: AsyncClient) -> None:
-    response = await client.delete(
-        "/api/v1/investigations/inv-uuid/entities/entity-1"
+    response = await client.post(
+        "/api/v1/investigations/inv-uuid/entities/remove",
+        content='{"entity_id": "entity-1"}',
     )
     assert response.status_code == 401
 

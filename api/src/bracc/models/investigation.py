@@ -50,3 +50,7 @@ class Tag(BaseModel):
 class TagCreate(BaseModel):
     name: str = Field(max_length=50)
     color: str = Field(default="#E07A2F", max_length=7)
+
+
+class EntityRef(BaseModel):
+    entity_id: str = Field(max_length=200)

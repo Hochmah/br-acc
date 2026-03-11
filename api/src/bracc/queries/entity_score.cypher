@@ -4,7 +4,9 @@ MATCH (e)
 WHERE elementId(e) = $entity_id
   AND (e:Person OR e:Company OR e:Contract OR e:Sanction OR e:Election
        OR e:Amendment OR e:Finance OR e:Embargo OR e:Health OR e:Education
-       OR e:Convenio OR e:LaborStats OR e:PublicOffice)
+       OR e:Convenio OR e:LaborStats OR e:PublicOffice
+       OR e:OffshoreEntity OR e:OffshoreOfficer OR e:GlobalPEP
+       OR e:CVMProceeding OR e:Expense OR e:InternationalSanction)
 WITH e, labels(e) AS lbls
 // Collect equivalent nodes: self + SAME_AS neighbors (up to 2 hops for chains)
 OPTIONAL MATCH (e)-[:SAME_AS*1..2]-(other)
@@ -29,6 +31,7 @@ WITH e, lbls, equivs,
          WHEN connected:Amendment THEN 'transparencia'
          WHEN connected:Company THEN 'cnpj'
          WHEN connected:Person THEN 'cnpj'
+         WHEN connected:InternationalSanction THEN 'international_sanctions'
          ELSE 'cnpj'
        END
      ) AS source_list

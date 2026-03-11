@@ -8,7 +8,7 @@ from bracc.services.neo4j_service import CypherLoader
 EXPECTED_LABELS = {
     "Person", "Company", "Contract", "Sanction", "Election",
     "Amendment", "Finance", "Embargo", "Health", "Education",
-    "Convenio", "LaborStats", "PublicOffice",
+    "Convenio", "LaborStats", "PublicOffice", "GlobalPEP",
 }
 
 # Expected entity ID property fields in lookup/coalesce chains.

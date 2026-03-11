@@ -10,6 +10,7 @@ from bracc.middleware.cpf_masking import mask_formatted_cpf, mask_raw_cpf
 from bracc.models.investigation import (
     Annotation,
     AnnotationCreate,
+    EntityRef,
     InvestigationCreate,
     InvestigationListResponse,
     InvestigationResponse,
@@ -105,21 +106,21 @@ async def delete_investigation(
 
 
 @router.post(
-    "/{investigation_id}/entities/{entity_id}",
+    "/{investigation_id}/entities",
     status_code=201,
 )
 async def add_entity(
     investigation_id: str,
-    entity_id: str,
+    body: EntityRef,
     session: Annotated[AsyncSession, Depends(get_session)],
     user: CurrentUser,
 ) -> dict[str, str]:
     added = await svc.add_entity_to_investigation(
-        session, investigation_id, entity_id, user.id
+        session, investigation_id, body.entity_id, user.id
     )
     if not added:
         raise HTTPException(status_code=404, detail="Investigation or entity not found")
-    return {"investigation_id": investigation_id, "entity_id": entity_id}
+    return {"investigation_id": investigation_id, "entity_id": body.entity_id}
 
 
 @router.post(
@@ -176,18 +177,18 @@ async def list_tags(
     return await svc.list_tags(session, investigation_id, user.id)
 
 
-@router.delete(
-    "/{investigation_id}/entities/{entity_id}",
+@router.post(
+    "/{investigation_id}/entities/remove",
     status_code=204,
 )
 async def remove_entity(
     investigation_id: str,
-    entity_id: str,
+    body: EntityRef,
     session: Annotated[AsyncSession, Depends(get_session)],
     user: CurrentUser,
 ) -> None:
     removed = await svc.remove_entity_from_investigation(
-        session, investigation_id, entity_id, user.id
+        session, investigation_id, body.entity_id, user.id
     )
     if not removed:
         raise HTTPException(status_code=404, detail="Investigation or entity not found")
