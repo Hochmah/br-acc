@@ -1,4 +1,4 @@
-# Public Repo Release Checklist — World Transparency Graph
+# Public Repo Release Checklist — br/acc Open Graph
 
 ## 1) Prepare sanitized snapshot
 ```bash
@@ -10,7 +10,7 @@ bash scripts/prepare_public_snapshot.sh /Users/brunoclz/CORRUPTOS /tmp/world-tra
 cd /tmp/world-transparency-graph-public
 git init
 git add .
-git commit -m "Initial public release (WTG)"
+git commit -m "Initial public release (br-acc)"
 ```
 
 ## 3) Create GitHub repository (manual)

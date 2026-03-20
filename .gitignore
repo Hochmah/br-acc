@@ -82,6 +82,9 @@ scripts/audit-prompts/
 # Claude plans
 .claude/plans/
 
+# Large data files (exceed GitHub limits)
+data/opensanctions/entities.ftm.json
+
 # Data directories (downloaded datasets)
 data/comprasnet/
 data/rais/
