@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find /c/Users/AMD/source/repos/9-labs/br-acc -type f \\\\\\(-name *.py -o -name *.sh \\\\\\) -path */scripts/*)",
+      "Bash(find /c/Users/AMD/source/repos/9-labs/br-acc -type f -name *.cypher)",
+      "Bash(find /c/Users/AMD/source/repos/9-labs/br-acc -name README* -type f)",
+      "Bash(grep -r \"bootstrap\\\\|seed\\\\|fixture\\\\|demo.*data\" /c/Users/AMD/source/repos/9-labs/br-acc/docs/*.md)",
+      "Bash(find /c/Users/AMD/source/repos/9-labs/br-acc -type f -name *seed* -o -name *fixture* -o -name *sample* -o -name *mock* -o -name *fake* -o -name *demo*)"
+    ]
+  }
+}
